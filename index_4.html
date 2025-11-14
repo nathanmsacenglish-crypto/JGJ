@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+		<title></title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+		<meta property="og:title" content="">
+		<meta property="og:description" content="">
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta property="og:image" content="preview.jpg">
+		<style type="text/css" title="Default">
+			/* fullscreen */
+			html {
+				height:100%;
+			}
+			body {
+				height:100%;
+				margin: 0px;
+				background: black;
+				color: white;
+				overflow:hidden; /* disable scrollbars */
+				-webkit-tap-highlight-color: rgba(0, 0, 0, 0); /* remove highlight on tab for iOS/Android */
+			}
+			/* fix for scroll bars on webkit & >=Mac OS X Lion */
+			::-webkit-scrollbar {
+				background-color: rgba(0,0,0,0.5);
+				width: 0.75em;
+				height: 0.75em;
+			}
+			::-webkit-scrollbar-thumb {
+				background-color:  rgba(255,255,255,0.5);
+			}
+		</style>
+	</head>
+	<body>
+<!-- - - - - - - 8<- - - - - - cut here - - - - - 8<- - - - - - - -->
+		<script type="text/javascript" src="pano2vr_player.js?ts=77152000">
+		</script>
+		<script type="text/javascript" src="skin.js?ts=77152000">
+		</script>
+		<script src="https://www.youtube.com/iframe_api"></script>
+		<script src="https://player.vimeo.com/api/player.js"></script>
+		<script src="3rdparty/lottie/lottie.min.js"></script>
+		<div id="container" style="width:100%;height:100%;overflow:hidden;">
+		<br>Loading...<br><br>
+		</div>
+		<script type="text/javascript">
+		function parseParams(paramsString, params) {
+			paramsString = paramsString.substring(1);
+			var firstSeparatorPos = paramsString.indexOf(",");
+			if (firstSeparatorPos != -1) {
+				params.startNode = paramsString.slice(0, firstSeparatorPos);
+				var viewingParamsString = paramsString.slice(firstSeparatorPos + 1);
+				var viewingParams = viewingParamsString.split(",");
+				if (viewingParams.length >= 3) {
+					var startView = {};
+					startView["pan"] = viewingParams[0];
+					startView["tilt"] = viewingParams[1];
+					startView["fov"] = viewingParams[2];
+					if (viewingParams.length >= 4) {
+						startView["projection"] = viewingParams[3];
+					}
+					params.startView = startView;
+				}
+			} else {
+				params.startNode = paramsString;
+				params.startView = "";
+			}
+		}
+		var params = {};
+		parseParams(document.location.hash, params);
+		var startNode = params.startNode;
+		var startView = params.startView;
+		if (("onhashchange" in window) && (!(/MSIE (\d+\.\d+);/.test(navigator.userAgent)))) {
+			window.onhashchange = function () {
+				parseParams(window.location.hash, params);
+				pano.openNext('{' + params.startNode + '}', params.startView);
+			}
+		} else {
+			var lastHash = window.location.hash;
+			window.setInterval(function () {
+				if (window.location.hash != lastHash) {
+					lastHash = window.location.hash;
+					parseParams(window.location.hash, params);
+					pano.openNext('{' + params.startNode + '}', params.startView);
+				}
+			}, 100);
+		}
+			// create the panorama player with the container
+			pano=new pano2vrPlayer("container");
+			pano.startNode = startNode;
+			pano.startView = startView;
+			pano.setQueryParameter("ts=77152000")
+			// add the skin object
+			skin=new pano2vrSkin(pano);
+			// load the configuration
+			panorama='<?xml version="1.0" encoding="UTF-8"?>';
+			panorama+='<panorama id="node1" hassounds="0" appversion="7.1.11" apprev="21010">';
+			panorama+='  <input leveltilesize="510" overlap="1" levelingpitch="0" levelingroll="0" height="1920" width="1920" levelbiashidpi="1.000" levelbias="0.400" leveltileurl="tiles/node1/cf_%c/l_%l/c_%x/tile_%y.jpg">';
+			panorama+='    <level height="1920" preload="0" width="1920" predecode="0"/>';
+			panorama+='    <level height="960" preload="0" width="960" predecode="0"/>';
+			panorama+='    <level height="480" preload="1" width="480" predecode="1"/>';
+			panorama+='    <preview strip="1" color="0x808080"/>';
+			panorama+='  </input>';
+			panorama+='  <view pannorth="0" fovmode="2">';
+			panorama+='    <start pan="0" fov="100" tilt="0" projection="4"/>';
+			panorama+='    <flyin pan="0" fov="170" tilt="-90" projection="9"/>';
+			panorama+='    <min fovpixel="2" pan="0" tilt="-90"/>';
+			panorama+='    <max fovstereographic="330" fovfisheye="360" pan="360" fov="140" tilt="90" scaletofit="1"/>';
+			panorama+='  </view>';
+			panorama+='  <userdata customnodeid="" author="" source="" copyright="" description="" latitude="" info="" datetime="2024:07:11 09:23:59" comment="" tags="IMAGENS1107" title="" longitude="" nodeid="node1" heading="0"/>';
+			panorama+='  <hotspots height="20" smoothmovement="0" width="180" wordwrap="1">';
+			panorama+='    <label bordercolor="0x000000" background="1" backgroundalpha="1" border="1" height="20" textalpha="1" backgroundcolor="0xffffff" width="180" borderradius="1" borderalpha="1" enabled="1" textcolor="0x000000" wordwrap="1"/>';
+			panorama+='    <polystyle bordercolor="0x0000ff" mode="0" backgroundcolor="0x0000ff" handcursor="1" backgroundalpha="0.25098" borderalpha="1"/>';
+			panorama+='  </hotspots>';
+			panorama+='  <media/>';
+			panorama+='  <transition blendtime="1" zoomspeed="2" zoomafterinfov="140" zoomafteroutfov="40" zoomin="0" zoomfov="40" zoomoutpause="1" type="crossdissolve" softedge="0" zoomout="0" enabled="1" delay="none" blendcolor="0x000000"/>';
+			panorama+='  <animation animsequence="Animation01" useinautorotation="0" clipsrandom="0" syncanimationwithvideo="0"/>';
+			panorama+='  <control sensitivity="8" lockedkeyboard="0" invertwheel="0" invertcontrol="1" contextprojections="0" lockedkeyboardzoom="0" dblclickfullscreen="0" lockedmouse="0" simulatemass="1" zoomcentercursor="1" contextvr="1" lockedwheel="0" hideabout="0" rubberband="0" contextfullscreen="1" speedwheel="1"/>';
+			panorama+='  <projectuserdata author="" comment="" title="" tags="" copyright="" description=""/>';
+			panorama+='</panorama>';
+			panorama+='';
+			pano.readConfigString(panorama);
+		</script>
+		<noscript>
+			<p><b>Please enable Javascript!</b></p>
+		</noscript>
+<!-- - - - - - - 8<- - - - - - cut here - - - - - 8<- - - - - - - -->
+	</body>
+</html>
